@@ -5,86 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FiaCard · Recupera la plata del fiado</title>
 <meta name="description" content="FiaCard ayuda a los almacenes a ordenar el fiado con tarjetas QR y recordatorios por WhatsApp. Piloto gratis en la V Región.">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
-body{margin:0}
-.w{max-width:1120px;margin:0 auto;padding:56px 24px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.h{font-family:'Space Grotesk',sans-serif;margin:0}
-.c{background:#FFFFFF;border-radius:18px;padding:28px;box-shadow:0 2px 12px rgba(15,61,46,.08)}
-.c p,.m{margin:0;line-height:1.55;color:#3D4440}
-.wa{display:inline-block;background:#1FA855;color:#FFFFFF;padding:16px 26px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px}
-.wa:hover{background:#178A45;color:#FFFFFF}
-details{background:#FFFFFF;border-radius:14px;padding:18px 22px}
+*{box-sizing:border-box}
+body{margin:0;background:#D9CBAE;font-family:Inter,system-ui,sans-serif;color:#2B2A26;padding:24px 12px}
+a{color:#1F3A7A}
+.hand{font-family:Caveat,cursive;margin:0;color:#1F3A7A}
+.book{max-width:1060px;margin:0 auto;position:relative;background:#FBF6E9;border-radius:6px 16px 16px 6px;box-shadow:0 12px 30px rgba(60,40,10,.25);padding:40px 40px 32px 92px;
+background-image:linear-gradient(transparent 35px,#CFE0EE 36px);background-size:100% 36px}
+.book:before{content:"";position:absolute;left:68px;top:0;bottom:0;width:2px;background:#E8A0A0}
+.book:after{content:"";position:absolute;left:14px;top:30px;bottom:30px;width:20px;background:radial-gradient(circle,#D9CBAE 7px,#8C7A55 8px,transparent 9px) 0 0/20px 64px repeat-y}
+section{padding:36px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:44px}
+.wa{display:inline-block;background:#1FA855;color:#fff;padding:15px 26px;border-radius:12px;text-decoration:none;font-weight:600;font-size:17px;box-shadow:0 3px 0 #14753A}
+.wa:hover{background:#178A45;color:#fff}
+.sticky{display:inline-block;background:#FCE48A;padding:8px 16px;font-family:Caveat,cursive;font-size:24px;font-weight:700;color:#5A4200;transform:rotate(-2deg);box-shadow:2px 3px 6px rgba(0,0,0,.18)}
+h1.hand{font-size:clamp(46px,7vw,78px);line-height:1;margin:18px 0}
+mark{background:linear-gradient(transparent 55%,#FCE48A 55%);color:inherit}
+.lead{font-size:19px;line-height:1.6;margin:0 0 20px;max-width:520px}
+.page{background:#fff;padding:22px 24px;box-shadow:3px 5px 14px rgba(0,0,0,.18);transform:rotate(1.5deg);position:relative;border-top:6px solid #E8A0A0}
+.page h3{font-size:32px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;font-family:Caveat,cursive;font-size:30px;color:#1F3A7A;border-bottom:2px dotted #B9B29B;padding:2px 0}
+.stamp{position:absolute;right:14px;bottom:56px;border:3px solid #2E8B57;color:#2E8B57;font-family:Caveat,cursive;font-weight:700;font-size:30px;padding:0 10px;transform:rotate(-12deg);border-radius:6px}
+.card{background:#0F3D2E;color:#F6F4EE;border-radius:16px;padding:16px 20px;width:230px;margin:-22px 0 0 -10px;transform:rotate(-5deg);position:relative;box-shadow:3px 6px 14px rgba(0,0,0,.3)}
+.card b{font-family:Caveat,cursive;font-size:28px}
+.card div{font-size:13px;opacity:.85;margin-top:14px}
+.card span{font-family:Caveat,cursive;font-size:34px}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(240,225,160,.75);transform:rotate(-3deg)}
+.note{padding:28px 22px 22px;position:relative;box-shadow:2px 4px 10px rgba(0,0,0,.18)}
+.note h3{font-size:32px;margin-bottom:8px}
+.note p{margin:0;line-height:1.55}
+.n1{background:#FFF1A8;transform:rotate(-2deg)}.n2{background:#D6EBD3;transform:rotate(1.5deg)}.n3{background:#FAD4D4;transform:rotate(-1deg)}
+.boleta{background:#fff;border:2px dashed #8C7A55;padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.boleta .big{font-family:Caveat,cursive;font-size:56px;font-weight:700;color:#1F3A7A;line-height:1}
+details{background:#fff;border-left:4px solid #E8A0A0;padding:14px 18px;margin-bottom:10px;box-shadow:1px 2px 6px rgba(0,0,0,.1)}
 summary{font-weight:600;cursor:pointer}
-details p{margin:10px 0 0;line-height:1.55;color:#3D4440}
-@media (max-width:640px){.t{font-size:40px!important}.w{padding:36px 20px}}
+details p{margin:8px 0 0;line-height:1.55}
+.terms{background:#fff;padding:24px;box-shadow:1px 2px 8px rgba(0,0,0,.12);font-size:15px;line-height:1.6}
+.terms p{margin:0 0 10px}
+footer{text-align:center;font-size:14px;color:#5B5646;padding-top:16px;line-height:1.7}
+@media (max-width:640px){body{padding:8px 0}.book{padding:24px 18px 24px 44px;border-radius:0}.book:before{left:30px}.book:after{display:none}}
 </style>
-
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B1F1C; background: #F6F4EE; ">
-<header class="w" style="padding-top: 20px; padding-bottom: 0; display: flex; justify-content: space-between; align-items: center">
-<strong class="h" style="font-size: 26px; color: #0F3D2E">FiaCard</strong>
-<a class="wa" style="padding: 10px 18px; font-size: 15px" href="https://wa.me/56931341245?text=Hola%2C%20vengo%20de%20FiaCard%20y%20quiero%20inscribir%20mi%20almac%C3%A9n%20al%20piloto%20gratis" target="_blank">WhatsApp</a>
-</header>
-<section class="w g" style="align-items: center; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<span style="background: #FCE7B2; color: #6B4A00; padding: 6px 14px; border-radius: 99px; font-weight: 600; font-size: 14px">Solo 3 cupos para el piloto gratis · V Región</span>
-<h1 class="h t" style="font-size: 58px; line-height: 1.05">Recupera la plata del fiado. Sin pasar vergüenza.</h1>
-<p class="m" style="font-size: 19px">Chao libretita. Tus clientes de confianza reciben una tarjeta con el cupo que tú decides, y FiaCard les recuerda pagar por WhatsApp.</p>
+<div class="book">
+<div class="top"><strong class="hand logo">FiaCard</strong><a class="wa" style="padding:10px 18px;font-size:15px" href="https://wa.me/56931341245?text=Hola%2C%20vengo%20de%20FiaCard%20y%20quiero%20inscribir%20mi%20almac%C3%A9n%20al%20piloto%20gratis" target="_blank">WhatsApp</a></div>
+<section class="g">
+<div>
+<span class="sticky">Solo 3 cupos para el piloto gratis · V Región</span>
+<h1 class="hand">Recupera la <mark>plata</mark> del fiado. Sin pasar vergüenza.</h1>
+<p class="lead">Chao libretita. Tus clientes de confianza reciben una tarjeta con el cupo que tú decides, y FiaCard les recuerda pagar por WhatsApp.</p>
 <a class="wa" href="https://wa.me/56931341245?text=Hola%2C%20vengo%20de%20FiaCard%20y%20quiero%20inscribir%20mi%20almac%C3%A9n%20al%20piloto%20gratis" target="_blank">Quiero mi piloto gratis</a>
-<span class="m" style="font-size: 14px">Primer mes gratis · Sin contratos · Funciona en tu celular</span>
+<p style="font-size:14px;color:#5B5646;margin:12px 0 0">Primer mes gratis · Sin contratos · Funciona en tu celular</p>
 </div>
-<div style="position: relative; min-height: 380px">
-<div style="background: #0F3D2E; color: #F6F4EE; border-radius: 20px; width: 78%; aspect-ratio: 1.586; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-6deg)">
-<div style="display: flex; justify-content: space-between"><strong class="h">FiaCard</strong><span style="font-size: 14px">Almacén Don Pedro</span></div>
-<div><div style="font-size: 13px; opacity: .8">Cupo disponible</div><div class="h" style="font-size: 32px">$30.000</div></div>
+<div>
+<div class="page"><div class="tape"></div>
+<h3 class="hand">Fiado — Almacén Don Pedro</h3>
+<div class="row"><span>María G.</span><span>$12.400</span></div>
+<div class="row"><span>Juan P.</span><span>$8.900</span></div>
+<div class="row"><span>Rosa M.</span><span>$0</span></div>
+<div class="stamp">¡PAGADO!</div>
+<p style="margin:14px 0 0;font-size:14px;color:#2E8B57">Recordatorio enviado por WhatsApp ✓</p>
 </div>
-<div class="c" style="position: absolute; right: 0; bottom: 0; width: 220px; border-radius: 28px; border: 6px solid #1B1F1C; padding: 18px">
-<div style="font-weight: 600; margin-bottom: 12px">Me deben</div>
-<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEE"><span>María G.</span><b>$12.400</b></div>
-<div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #EEE"><span>Juan P.</span><b>$8.900</b></div>
-<div style="display: flex; justify-content: space-between; padding: 8px 0"><span>Rosa M.</span><b style="color: #1FA855">Al día</b></div>
-<div style="margin-top: 12px; background: #E3F5EA; color: #146B38; border-radius: 10px; padding: 8px; font-size: 13px; text-align: center">Recordatorio enviado ✓</div>
-</div>
+<div class="card"><b>FiaCard</b><div>Cupo disponible</div><span>$30.000</span></div>
 </div>
 </section>
-<section class="w" style="padding-top: 16px">
-<h2 class="h" style="font-size: 34px; margin-bottom: 24px">Así de simple</h2>
-<div class="g">
-<div class="c"><h3 class="h" style="font-size: 20px; margin-bottom: 8px">1. Tú decides a quién fiar</h3><p>Das de alta al cliente y le pones su cupo. La plata y la decisión siguen siendo tuyas.</p></div>
-<div class="c"><h3 class="h" style="font-size: 20px; margin-bottom: 8px">2. Escaneas y queda anotado</h3><p>El cliente muestra su tarjeta y escaneas el QR con tu celular. Se acabaron las hojas perdidas.</p></div>
-<div class="c"><h3 class="h" style="font-size: 20px; margin-bottom: 8px">3. FiaCard cobra por ti</h3><p>Recordatorios amables por WhatsApp. Tú no tienes que decir nada incómodo.</p></div>
+<section>
+<h2 class="hand" style="font-size:46px;margin-bottom:24px">Así de simple</h2>
+<div class="g" style="align-items:stretch">
+<div class="note n1"><div class="tape"></div><h3 class="hand">1. Tú decides a quién fiar</h3><p>Das de alta al cliente y le pones su cupo. La plata y la decisión siguen siendo tuyas.</p></div>
+<div class="note n2"><div class="tape"></div><h3 class="hand">2. Escaneas y queda anotado</h3><p>El cliente muestra su tarjeta y escaneas el QR con tu celular. Se acabaron las hojas perdidas.</p></div>
+<div class="note n3"><div class="tape"></div><h3 class="hand">3. FiaCard cobra por ti</h3><p>Recordatorios amables por WhatsApp. Tú no tienes que decir nada incómodo.</p></div>
 </div>
 </section>
-<section class="w g" style="padding-top: 16px">
-<div class="c" style="border: 2px solid #0F3D2E; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-<h2 class="h" style="font-size: 28px">Piloto FiaCard</h2>
-<div class="h" style="font-size: 40px">Gratis <span style="font-size: 16px; font-family: Inter, sans-serif">el primer mes</span></div>
-<p>Tarjetas para tus clientes, app en tu celular y recordatorios por WhatsApp. Después, una suscripción pequeña que conversamos contigo.</p>
+<section class="g" style="align-items:start">
+<div class="boleta">
+<h2 class="hand" style="font-size:36px">Piloto FiaCard</h2>
+<div class="big">Gratis <span style="font-size:22px;font-family:Inter,sans-serif;font-weight:400;color:#2B2A26">el primer mes</span></div>
+<p style="margin:0;line-height:1.55">Tarjetas para tus clientes, app en tu celular y recordatorios por WhatsApp. Después, una suscripción pequeña que conversamos contigo.</p>
 <a class="wa" href="https://wa.me/56931341245?text=Hola%2C%20vengo%20de%20FiaCard%20y%20quiero%20inscribir%20mi%20almac%C3%A9n%20al%20piloto%20gratis" target="_blank">Inscribir mi almacén</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<h2 class="h" style="font-size: 28px">Preguntas frecuentes</h2>
+<div>
+<h2 class="hand" style="font-size:40px;margin-bottom:14px">Preguntas frecuentes</h2>
 <details><summary>¿Y si el cliente no me paga?</summary><p>Igual que con la libreta, tú decides el cupo. La diferencia es que ves todo claro y los recordatorios llegan solos.</p></details>
 <details><summary>¿Es difícil de usar?</summary><p>Si usas WhatsApp, puedes usar FiaCard. Anotar una compra toma segundos.</p></details>
 <details><summary>¿FiaCard presta plata?</summary><p>No. El fiado sigue siendo tuyo: tú decides a quién y cuánto. Nosotros te damos la herramienta para ordenarlo.</p></details>
 <details><summary>¿Cuánto cuestan las tarjetas?</summary><p>En el piloto van incluidas. Tus clientes también pueden usar una tarjeta digital en su celular.</p></details>
 </div>
 </section>
-<section id="privacidad" class="w" style="padding-top: 16px">
-<div class="c" style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="h" style="font-size: 26px">Términos y privacidad</h2>
+<section id="privacidad">
+<div class="terms">
+<h2 class="hand" style="font-size:36px;margin-bottom:10px">Términos y privacidad</h2>
 <p><b>Qué es FiaCard.</b> Una herramienta de software para que cada almacén ordene el fiado que da a sus propios clientes. FiaCard no es un banco, no presta dinero y no cobra ni recibe pagos de los clientes. El fiado y su riesgo son del almacén.</p>
 <p><b>Tus datos.</b> Los usamos solo para contactarte sobre el piloto y para prestar el servicio. No los vendemos ni los compartimos con otros almacenes, y las deudas de un almacén nunca se muestran a otros.</p>
 <p><b>Datos de los clientes del almacén.</b> Para dar fiado, el almacén pide a su cliente su consentimiento y sus datos personales (nombre, teléfono y RUT), usados estrictamente para controlar la mercadería, productos o servicios entregados a crédito y sus abonos. El cliente puede pedir ver, corregir o eliminar sus datos y retirar su consentimiento en cualquier momento.</p>
 <p><b>Tus derechos.</b> Puedes pedir ver, corregir o eliminar tus datos cuando quieras escribiendo al WhatsApp +56 9 3134 1245.</p>
-<p><b>Responsable:</b> AUMVEN SPA.</p>
+<p style="margin:0"><b>Responsable:</b> AUMVEN SPA.</p>
 </div>
 </section>
-<footer style="border-top: 1px solid #D9D5CB; padding: 24px; text-align: center; color: #3D4440; font-size: 14px">FiaCard · fiacard.cl · Una solución de AUMVEN SPA · <a href="#privacidad">Términos y privacidad</a><br>Usamos tus datos solo para contactarte sobre el piloto. Puedes pedir que los eliminemos cuando quieras.</footer>
+<footer>FiaCard · fiacard.cl · Una solución de AUMVEN SPA · <a href="#privacidad">Términos y privacidad</a><br>Usamos tus datos solo para contactarte sobre el piloto. Puedes pedir que los eliminemos cuando quieras.</footer>
 </div>
 </body>
 </html>
